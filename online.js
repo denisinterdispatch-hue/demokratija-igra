@@ -75,7 +75,7 @@ $('lgNewTab').onclick = () => setMode('new');
 $('lgOldTab').onclick = () => setMode('old');
 $('lgClose').onclick = () => { $('loginModal').hidden = true; };
 const authErr = c => ({
-  'auth/email-already-in-use': 'Ovaj email već ima račun (možda iz igre Čovječe ne ljuti se) – izaberi „Već imam račun“.',
+  'auth/email-already-in-use': 'Ovaj email već ima račun – izaberi „Već imam račun“.',
   'auth/invalid-credential': 'Pogrešan email ili lozinka.', 'auth/wrong-password': 'Pogrešan email ili lozinka.', 'auth/user-not-found': 'Pogrešan email ili lozinka.',
   'auth/invalid-email': 'Upiši ispravan email.', 'auth/weak-password': 'Lozinka treba imati bar 6 znakova.',
   'auth/too-many-requests': 'Previše pokušaja – pričekaj malo pa probaj ponovo.', 'auth/network-request-failed': 'Nema interneta – provjeri vezu.'
