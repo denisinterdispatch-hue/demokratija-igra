@@ -183,6 +183,10 @@ footer{margin-top:34px;color:#6f86a6;font-size:12.5px;text-align:center;line-hei
   </form>
 </div>
 
+<script>/* brojač igranja – anonimno: igra, način, nasumični id uređaja, vrijeme */
+window.cscStat=function(g,m,np){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}var b={g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}};if(np)b.np=Math.max(1,Math.min(4,np|0));fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}};
+window.cscStat1=function(g,m,key){try{var k='csc_st_'+key;if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}window.cscStat(g,m)};
+</script>
 <script>
 /* ===================== POJMOVI ===================== */
 const CATS = ["Oblici vlasti","Država i vlast","Ljudska prava","Građani i učešće","Politika i ideje"];
@@ -421,6 +425,7 @@ async function rang(){
 /* ===================== KVIZ ===================== */
 function kviz(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('dem','kviz');
   const P = pool();
   const qs = shuffle(P).slice(0,15).map(item=>{
     const dir = Math.random()<.55 ? "d2t" : "t2d";
@@ -483,6 +488,7 @@ function kviz(){
 /* ===================== SPOJI PAROVE ===================== */
 function spoji(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('dem','spoji');
   const set=shuffle(pool()).slice(0,6);
   const L=shuffle(set), R=shuffle(set);
   let sel=null, done=0, errors=0; const t0=performance.now(); let iv;
@@ -527,6 +533,7 @@ function spoji(){
 /* ===================== TAČNO / NETAČNO ===================== */
 function tn(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('dem','tn');
   const qs=shuffle(TF).slice(0,15);
   let i=0, score=0, streak=0, correct=0; const miss=[];
   function show(){
